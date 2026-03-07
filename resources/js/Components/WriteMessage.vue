@@ -1,6 +1,8 @@
 <script setup>
-import { useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
+import { useForm, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+
+const auth = computed(() => usePage().props.auth.user);
 
 const props = defineProps({
 
@@ -24,8 +26,10 @@ function submit() {
 
 </script>
 <template>
-    <form @submit.prevent="submit" method="POST">
-        <textarea v-model="formData.message" name="" id=""></textarea>
-        <button type="submit">Send</button>
-    </form>
+    <div v-if="auth">
+        <form @submit.prevent="submit" method="POST">
+            <textarea v-model="formData.message" name="" id=""></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
 </template>

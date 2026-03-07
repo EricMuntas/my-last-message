@@ -16,11 +16,17 @@ const formattedDate = (dateStr) => {
 
 <template>
     <div class="flex flex-col m-2">
-        <p>{{ message.user?.name ?? 'Anon' }}</p>
-        <p class="text-gray-500 text-xs">{{ formattedDate(message.created_at) }}</p>
+        <div class="flex flex-row gap-2 items-center">
+            <span>{{ message.user?.name ?? 'Anon' }}</span>
+            <span class="text-gray-500 text-xs">{{ formattedDate(message.created_at)
+                }}</span>
+        </div>
+
+
         <p>
             {{ message.message }}
         </p>
 
     </div>
+    <div class="border-b border-black w-full h-2"></div>
 </template>

@@ -1,6 +1,7 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { Link, router } from '@inertiajs/vue3';
+import { FileQuestionMark, LucideCircleQuestionMark } from 'lucide-vue-next';
 import { ref } from 'vue';
 
 
@@ -29,14 +30,12 @@ const logout = () => {
 
 
 <template>
-    <Link href="/login">Login</Link>
-    <Link href="/register">Register</Link>
-    <form @submit.prevent="logout">
-        <button type="submit">Logout</button>
-    </form>
-    <div class="flex w-screen h-screen justify-center items-center">
-        <input v-model="wordToSearch" type="text" placeholder="Test" @keyup.enter="goTo">
-        <button @click="goTo">Search</button>
-    </div>
-
+    <AppLayout title="...">
+        <!-- <div class="flex w-screen screen-size justify-center items-center"> -->
+        <input v-model="wordToSearch" type="text" placeholder="..." @keyup.enter="goTo" class="main-input">
+        <button @click="goTo" class="search-btn">
+            ?
+        </button>
+        <!-- </div> -->
+    </AppLayout>
 </template>

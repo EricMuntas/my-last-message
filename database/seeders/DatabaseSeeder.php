@@ -23,6 +23,11 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
+        $restrictedPage = new RestrictedPage();
+        $restrictedPage->page = 'robots.txt';
+        $restrictedPage->redirectTo = '/';
+        $restrictedPage->save();
+
 
         $restrictedPage = new RestrictedPage();
         $restrictedPage->page = 'youtube';

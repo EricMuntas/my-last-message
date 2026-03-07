@@ -5,3 +5,20 @@
 [x-cloak] {
     display: none;
 }
+.screen-size {
+    height: calc(100vh - 65px);
+    @apply mx-48;
+    /* @apply sm:mt-[10vh] lg:mt-[30vh] */
+}
+
+.main-input {
+
+    @apply rounded-xl;
+
+}
+
+.search-btn {
+
+    @apply w-10 italic text-xl;
+
+}
